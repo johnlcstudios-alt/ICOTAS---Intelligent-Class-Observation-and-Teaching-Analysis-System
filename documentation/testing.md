@@ -121,11 +121,11 @@ Get-ChildItem app,config,tests,tools -Recurse -Filter *.php |
 
 ## 7. Release package verification
 
-The 2.1.0 archive (adding the Dean/Academic Head account module and the new test suites) was built, extracted to a clean directory, and checked:
+The 2.2.0 archive (adding the rule-based ICOTAS Assistant page, the floating assistant widget, and the developer console views) was built, extracted to a clean directory, and checked:
 
-- 190 files, 893,886 bytes, SHA-256 recorded in `dist/RELEASE.txt` and `dist/ICOTAS-InfinityFree-v2.1.0.sha256`.
+- 206 files, 965,312 bytes, SHA-256 recorded in `dist/RELEASE.txt` and `dist/ICOTAS-InfinityFree-v2.2.0.sha256`.
 - No `config/local.php`, `storage/installed.lock`, `tests/`, `tools/`, `unit/`, `.git/`, `.freebuff/`, or `dist/`.
-- All 133 packaged PHP files passed `php -l`; 7 `.htaccess` files and all 8 vendored assets are present; `storage/` ships only `.htaccess` and `.gitkeep` placeholders.
+- All 147 packaged PHP files passed `php -l`; 7 `.htaccess` files and the vendored assets are present; `storage/` ships only `.htaccess` and `.gitkeep` placeholders.
 - The extracted copy booted with a generated `config/local.php`: `GET /login` returned 200 with the sign-in form and CSRF token, `GET /dean/administrators` returned 302 → `/login`, and `GET /install.php` returned 200 with every server requirement satisfied.
 
 ### Apache access-control verification (local, subdirectory layout)

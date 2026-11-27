@@ -3,7 +3,7 @@
 **System:** ICOTAS — Intelligent Class Observation & Teaching Analytics System with QR-Code Monitoring & Predictive Insights
 **Institution:** ACLC College Tacloban City
 **Target:** PHP 8.4-compatible source, no Python/Node/cron/queue dependency, InfinityFree Free plan deployment
-**Last updated:** 2026-11-17
+**Last updated:** 2026-11-27
 
 This file is the running status record. Update it whenever a milestone moves. It records what is **implemented and verified**, what is **implemented but only partially verified**, and what is **not done**. A feature is never marked complete here because it renders; it is marked complete when a test or a recorded manual verification covers it.
 
@@ -27,6 +27,22 @@ This file is the running status record. Update it whenever a milestone moves. It
 ---
 
 ## 2. Change log
+
+### 2026-11-27 — ICOTAS Assistant; v2.2.0 package
+
+**Added**
+
+- Rule-based ICOTAS Assistant for Deans and Academic Heads at `/dean/assistant` and `POST /dean/assistant/send`, plus a floating widget on every administrative page (`assets/js/assistant.js`). Answers are deterministic keyword/pattern matches answered live from the database or from documented how-to replies; no external AI service is contacted and student-identifying data is not returned.
+- Assistant access is limited to administrative roles, rate-limited (`assistant.ask`, 90 requests per 5 minutes), CSRF-protected, and audit-logged by question text only.
+
+**Built and verified**
+
+- `dist/ICOTAS-InfinityFree-v2.2.0.zip` (206 files, 965,312 bytes, SHA-256 recorded). All 147 packaged PHP files lint clean; `storage/` carries only placeholders; no secrets, tests, tools, or runtime data.
+- Clean-copy boot verified (`/login` 200 with CSRF token, `/dean/administrators` 302 → `/login`, `/install.php` 200 with all requirements satisfied).
+
+**Not covered**
+
+- The assistant has no dedicated automated test suite; release verification is limited to linting and the clean-copy boot above.
 
 ### 2026-11-17 — Invitation codes removed; developer console expanded
 
@@ -102,7 +118,7 @@ Run with the XAMPP PHP binary (`C:\xampp\php\php.exe`). The PHP on `PATH` has no
 | HTTP end-to-end | `C:\xampp\php\php.exe tools\e2e.php` | **171/171 passed** (isolated `icotas_test`, port 8095) |
 | Route smoke | `tools\smoke.php` for dean, academic head, instructor, student | **All routes HTTP 200** (34 dean, 9 academic head, 8 instructor, 4 student) |
 | Installer | `C:\xampp\php\php.exe tools\test-installer.php` | **17/17 passed** |
-| Package | `dist/ICOTAS-InfinityFree-v2.1.0.zip` | 190 files, 133 PHP files lint clean, clean boot verified |
+| Package | `dist/ICOTAS-InfinityFree-v2.2.0.zip` | 206 files, 147 PHP files lint clean, clean boot verified |
 | Apache access control | XAMPP Apache 2.4 subdirectory layout | **11/11 passed** (source, config, SQL, docs and hidden files return 403; routes and assets served) |
 
 Database scope rules for these tools are documented in `testing.md` §9. None of them may be pointed at the institutional database.

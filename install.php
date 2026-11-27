@@ -381,7 +381,7 @@ if (!$locked && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 'installed_at' => date('c'),
                 'php_version' => PHP_VERSION,
                 'application' => 'ICOTAS',
-                'version' => '2.1.0',
+                'version' => '2.2.0',
             ];
             if (@file_put_contents($lockPath, json_encode($lock, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX) === false) {
                 $warnings[] = 'Installation completed, but storage/installed.lock could not be written. Delete install.php immediately.';

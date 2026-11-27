@@ -60,7 +60,7 @@ unit/
 dist/
 ```
 
-A prepared package is produced as `dist/ICOTAS-InfinityFree-v2.1.0.zip` when the release step is run. Verify its hash before upload and keep the hash with the deployment record.
+A prepared package is produced as `dist/ICOTAS-InfinityFree-v2.2.0.zip` when the release step is run. Verify its hash before upload and keep the hash with the deployment record.
 
 ## 3. Create the database
 
@@ -300,25 +300,25 @@ Perform on the live host and save the output/screenshots:
 
 ## 12. Package manifest and hash
 
-The current release was built on 2026-11-10:
+The current release was built on 2026-11-27:
 
 ```
-File: dist/ICOTAS-InfinityFree-v2.1.0.zip
-Files: 177
+File: dist/ICOTAS-InfinityFree-v2.2.0.zip
+Files: 206
 Included: runtime files only (index.php, install.php, .htaccess, app/,
           assets/, config/, database/, documentation/, storage skeleton)
 Excluded: config/local.php, storage runtime data, tests/, tools/, unit/,
           .git/, .freebuff/, dist/
 ```
 
-The SHA-256 is written to `dist/ICOTAS-InfinityFree-v2.1.0.sha256` after
+The SHA-256 is written to `dist/ICOTAS-InfinityFree-v2.2.0.sha256` after
 the archive is closed. A checksum cannot be embedded inside the archive it
 describes, so the companion `.sha256` file is the authoritative record. Verify
 before upload:
 
 ```powershell
-Get-FileHash .\ICOTAS-InfinityFree-v2.1.0.zip -Algorithm SHA256
-Get-Content .\ICOTAS-InfinityFree-v2.1.0.sha256
+Get-FileHash .\ICOTAS-InfinityFree-v2.2.0.zip -Algorithm SHA256
+Get-Content .\ICOTAS-InfinityFree-v2.2.0.sha256
 ```
 
 Keep the zip and checksum together in the deployment record. Regenerate the
