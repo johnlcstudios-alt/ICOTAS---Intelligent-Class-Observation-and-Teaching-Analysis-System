@@ -27,6 +27,7 @@ $sentimentValues = array_map(static fn ($r) => (int) $r['count'], $sentiment);
         <p>Institutional overview of teaching evaluation, participation, and evidence-linked decision support. <?= $demo ? 'This workspace currently shows synthetic demonstration data only.' : 'This workspace shows live institutional records.' ?></p>
     </div>
     <div class="page-actions">
+        <a class="btn btn-ghost" href="<?= url('dean/assistant') ?>"><i class="bi bi-stars"></i> Ask Assistant</a>
         <a class="btn btn-outline-primary" href="<?= url('dean/reports') ?>"><i class="bi bi-file-earmark-text"></i> Reports</a>
         <a class="btn btn-primary" href="<?= url('dean/sessions/create') ?>"><i class="bi bi-qr-code"></i> Open QR session</a>
     </div>

@@ -32,7 +32,7 @@ foreach (array_slice($argv, 1) as $arg) {
 
 $presets = [
     'demo.dean' => [
-        '/dean/dashboard', '/dean/users', '/dean/users/create', '/dean/users/import',
+        '/dean/dashboard', '/dean/assistant', '/dean/users', '/dean/users/create', '/dean/users/import',
         '/dean/administrators',
         '/dean/academic/departments', '/dean/academic/programs', '/dean/academic/academic-years',
         '/dean/academic/semesters', '/dean/academic/courses', '/dean/academic/sections',

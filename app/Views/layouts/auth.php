@@ -7,11 +7,21 @@ $user = App\Core\Auth::user();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#144a9c">
+    <meta name="theme-color" content="#4f46e5">
     <title><?= e($pageTitle ?? 'Sign in') ?> · <?= e(setting('system_name', 'ICOTAS')) ?></title>
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap-icons.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('icotas-theme');
+                if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body class="auth-body">
 <main class="auth-shell">
@@ -24,6 +34,7 @@ $user = App\Core\Auth::user();
             <ul class="auth-points">
                 <li><i class="bi bi-shield-lock"></i><span>Anonymous student feedback with separated identity records</span></li>
                 <li><i class="bi bi-qr-code"></i><span>Secure QR evaluation sessions with hashed access tokens</span></li>
+                <li><i class="bi bi-stars"></i><span>Built-in assistant that answers from your live evaluation data</span></li>
                 <li><i class="bi bi-graph-up-arrow"></i><span>Transparent analytics, rule-based insights, and evidence-linked recommendations</span></li>
                 <li><i class="bi bi-patch-check"></i><span>ISO/IEC 25010 user acceptance testing workflow</span></li>
             </ul>

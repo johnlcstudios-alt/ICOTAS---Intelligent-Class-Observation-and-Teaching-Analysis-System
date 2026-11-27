@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICOTAS - Gantt Chart (Development Timeline)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        h1 { color: #144a9c; text-align: center; border-bottom: 2px solid #144a9c; padding-bottom: 10px; }
+        h2 { color: #2c3e50; margin-top: 30px; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .gantt-container { overflow-x: auto; margin-top: 30px; }
+        table.gantt-table { border-collapse: collapse; width: 100%; min-width: 1200px; }
+        table.gantt-table th { background: #144a9c; color: white; padding: 12px 8px; text-align: left; position: sticky; top: 0; z-index: 10; }
+        table.gantt-table td { padding: 8px; border-bottom: 1px solid #e0e0e0; border-right: 1px solid #f0f0f0; }
+        table.gantt-table tr:nth-child(even) { background: #f9f9f9; }
+        .task-name { font-weight: bold; width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .phase-header { background: #e8f0fe; font-weight: bold; color: #144a9c; font-size: 14px; }
+        .task-cell { height: 30px; position: relative; }
+        .bar { height: 14px; border-radius: 7px; position: absolute; top: 8px; }
+        .bar-active { background: #2ecc71; }
+        .bar-complete { background: #3498db; }
+        .bar-pending { background: #e74c3c; opacity: 0.5; }
+        .bar-milestone { background: #f39c12; height: 14px; width: 14px; border-radius: 50%; top: 8px; }
+        .timeline-header { display: flex; border-bottom: 2px solid #144a9c; margin-bottom: 10px; }
+        .timeline-col { flex: 1; text-align: center; padding: 5px; font-weight: bold; color: #144a9c; border-right: 1px solid #ccc; }
+        .phase-color-1 { background-color: #e3f2fd; }
+        .phase-color-2 { background-color: #e8f5e9; }
+        .phase-color-3 { background-color: #fff3e0; }
+        .phase-color-4 { background-color: #f3e5f5; }
+        .phase-color-5 { background-color: #fce4ec; }
+        .legend { display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 3px; border: 1px solid #ccc; }
+        .footer { margin-top: 30px; font-size: 14px; color: #666; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ICOTAS - Gantt Chart</h1>
+        <p style="text-align: center;"><strong>Intelligent Class Observation & Teaching Analytics System</strong><br>
+        ACLC College Tacloban City<br>
+        Development Period: September 2025 - February 2026 (6 Months)</p>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background:#e3f2fd;"></div>Milestone 1: Project Foundation</div>
+            <div class="legend-item"><div class="legend-color" style="background:#e8f5e9;"></div>Milestone 2: Academic Management</div>
+            <div class="legend-item"><div class="legend-color" style="background:#fff3e0;"></div>Milestone 3: Survey Builder</div>
+            <div class="legend-item"><div class="legend-color" style="background:#f3e5f5;"></div>Milestone 4: QR Evaluation</div>
+            <div class="legend-item"><div class="legend-color" style="background:#fce4ec;"></div>Milestone 5: Analytics & AI</div>
+            <div class="legend-item"><div class="legend-color" style="background:#eceff1;"></div>Milestone 6: Predictive Analytics & Reports</div>
+            <div class="legend-item"><div class="legend-color" style="background:#dcedc8;"></div>Milestone 7: UAT & Deployment</div>
+        </div>
+
+        <div class="gantt-container">
+            <table class="gantt-table">
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Task Name</th>
+                        <th>Duration</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>% Complete</th>
+                        <th>Timeline (Sep 2025 - Feb 2026)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Milestone 1: Project Foundation -->
+                    <tr class="phase-header phase-color-1">
+                        <td colspan="7">MILESTONE 1: Project Foundation (Sep 1 - Sep 15, 2025)</td>
+                    </tr>
+                    <tr>
+                        <td>M1-T1</td>
+                        <td class="task-name">Project Planning & Requirements Analysis</td>
+                        <td>5 days</td>
+                        <td>Sep 01, 2025</td>
+                        <td>Sep 05, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M1-T2</td>
+                        <td class="task-name">Application Architecture Design</td>
+                        <td>4 days</td>
+                        <td>Sep 06, 2025</td>
+                        <td>Sep 09, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M1-T3</td>
+                        <td class="task-name">Database Schema Design</td>
+                        <td>3 days</td>
+                        <td>Sep 10, 2025</td>
+                        <td>Sep 12, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M1-T4</td>
+                        <td class="task-name">Routing & Authentication Setup</td>
+                        <td>3 days</td>
+                        <td>Sep 13, 2025</td>
+                        <td>Sep 15, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+
+                    <!-- Milestone 2: Academic Management -->
+                    <tr class="phase-header phase-color-2">
+                        <td colspan="7">MILESTONE 2: Academic Management (Sep 16 - Sep 25, 2025)</td>
+                    </tr>
+                    <tr>
+                        <td>M2-T1</td>
+                        <td class="task-name">Department & Program Management</td>
+                        <td>3 days</td>
+                        <td>Sep 16, 2025</td>
+                        <td>Sep 18, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M2-T2</td>
+                        <td class="task-name">Course & Section Management</td>
+                        <td>3 days</td>
+                        <td>Sep 19, 2025</td>
+                        <td>Sep 21, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M2-T3</td>
+                        <td class="task-name">Academic Year & Semester Management</td>
+                        <td>2 days</td>
+                        <td>Sep 22, 2025</td>
+                        <td>Sep 23, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M2-T4</td>
+                        <td class="task-name">Class Schedule Management</td>
+                        <td>2 days</td>
+                        <td>Sep 24, 2025</td>
+                        <td>Sep 25, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+
+                    <!-- Milestone 3: Survey Builder -->
+                    <tr class="phase-header phase-color-3">
+                        <td colspan="7">MILESTONE 3: Survey Builder (Sep 26 - Oct 10, 2025)</td>
+                    </tr>
+                    <tr>
+                        <td>M3-T1</td>
+                        <td class="task-name">Questionnaire CRUD Operations</td>
+                        <td>4 days</td>
+                        <td>Sep 26, 2025</td>
+                        <td>Sep 29, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M3-T2</td>
+                        <td class="task-name">Drag-and-Drop Question Editor</td>
+                        <td>5 days</td>
+                        <td>Sep 30, 2025</td>
+                        <td>Oct 04, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M3-T3</td>
+                        <td class="task-name">Question Types (Likert, Numeric, Choice, Text)</td>
+                        <td>3 days</td>
+                        <td>Oct 05, 2025</td>
+                        <td>Oct 07, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M3-T4</td>
+                        <td class="task-name">Survey Preview & Versioning</td>
+                        <td>3 days</td>
+                        <td>Oct 08, 2025</td>
+                        <td>Oct 10, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+
+                    <!-- Milestone 4: QR Evaluation -->
+                    <tr class="phase-header phase-color-4">
+                        <td colspan="7">MILESTONE 4: QR Evaluation System (Oct 11 - Oct 25, 2025)</td>
+                    </tr>
+                    <tr>
+                        <td>M4-T1</td>
+                        <td class="task-name">QR Code Generation & Storage</td>
+                        <td>3 days</td>
+                        <td>Oct 11, 2025</td>
+                        <td>Oct 13, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M4-T2</td>
+                        <td class="task-name">Browser QR Scanner Implementation</td>
+                        <td>4 days</td>
+                        <td>Oct 14, 2025</td>
+                        <td>Oct 17, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M4-T3</td>
+                        <td class="task-name">Eligibility Verification & Token Management</td>
+                        <td>3 days</td>
+                        <td>Oct 18, 2025</td>
+                        <td>Oct 20, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M4-T4</td>
+                        <td class="task-name">Anonymous Submission & Duplicate Prevention</td>
+                        <td>3 days</td>
+                        <td>Oct 21, 2025</td>
+                        <td>Oct 23, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M4-T5</td>
+                        <td class="task-name">Session Status Management (Draft, Active, Closed, Expired)</td>
+                        <td>2 days</td>
+                        <td>Oct 24, 2025</td>
+                        <td>Oct 25, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+
+                    <!-- Milestone 5: Analytics & AI -->
+                    <tr class="phase-header phase-color-5">
+                        <td colspan="7">MILESTONE 5: Analytics & AI Insights (Oct 26 - Nov 10, 2025)</td>
+                    </tr>
+                    <tr>
+                        <td>M5-T1</td>
+                        <td class="task-name">Statistical Calculations Engine</td>
+                        <td>4 days</td>
+                        <td>Oct 26, 2025</td>
+                        <td>Oct 29, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M5-T2</td>
+                        <td class="task-name">Chart.js Analytics Dashboards</td>
+                        <td>4 days</td>
+                        <td>Oct 30, 2025</td>
+                        <td>Nov 02, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M5-T3</td>
+                        <td class="task-name">AI Sentiment Analysis Engine</td>
+                        <td>4 days</td>
+                        <td>Nov 03, 2025</td>
+                        <td>Nov 06, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M5-T4</td>
+                        <td class="task-name">Theme Classification & Keyword Extraction</td>
+                        <td>3 days</td>
+                        <td>Nov 07, 2025</td>
+                        <td>Nov 09, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M5-T5</td>
+                        <td class="task-name">Executive Summary Generation</td>
+                        <td>2 days</td>
+                        <td>Nov 10, 2025</td>
+                        <td>Nov 11, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+
+                    <!-- Milestone 6: Predictive Analytics -->
+                    <tr class="phase-header phase-color-1">
+                        <td colspan="7">MILESTONE 6: Predictive Analytics & Reports (Nov 12 - Nov 30, 2025)</td>
+                    </tr>
+                    <tr>
+                        <td>M6-T1</td>
+                        <td class="task-name">Rule-Based Trend Forecasting</td>
+                        <td>4 days</td>
+                        <td>Nov 12, 2025</td>
+                        <td>Nov 15, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M6-T2</td>
+                        <td class="task-name">Risk Indicators & Early Warning System</td>
+                        <td>3 days</td>
+                        <td>Nov 16, 2025</td>
+                        <td>Nov 18, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M6-T3</td>
+                        <td class="task-name">Pedagogical Recommendation Engine</td>
+                        <td>4 days</td>
+                        <td>Nov 19, 2025</td>
+                        <td>Nov 22, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M6-T4</td>
+                        <td class="task-name">Report Generation & Export (CSV, PDF, HTML)</td>
+                        <td>4 days</td>
+                        <td>Nov 23, 2025</td>
+                        <td>Nov 26, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M6-T5</td>
+                        <td class="task-name">Notification System Implementation</td>
+                        <td>3 days</td>
+                        <td>Nov 27, 2025</td>
+                        <td>Nov 29, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M6-T6</td>
+                        <td class="task-name">UAT Evaluation Module</td>
+                        <td>2 days</td>
+                        <td>Nov 30, 2025</td>
+                        <td>Dec 01, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+
+                    <!-- Milestone 7: QA & Deployment -->
+                    <tr class="phase-header phase-color-2">
+                        <td colspan="7">MILESTONE 7: QA Testing & Deployment (Dec 02 - Dec 15, 2025)</td>
+                    </tr>
+                    <tr>
+                        <td>M7-T1</td>
+                        <td class="task-name">Functional Testing</td>
+                        <td>3 days</td>
+                        <td>Dec 02, 2025</td>
+                        <td>Dec 04, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M7-T2</td>
+                        <td class="task-name">Security & Penetration Testing</td>
+                        <td>3 days</td>
+                        <td>Dec 05, 2025</td>
+                        <td>Dec 07, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M7-T3</td>
+                        <td class="task-name">Performance & Load Testing</td>
+                        <td>3 days</td>
+                        <td>Dec 08, 2025</td>
+                        <td>Dec 10, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M7-T4</td>
+                        <td class="task-name">UAT with Institutional Stakeholders</td>
+                        <td>5 days</td>
+                        <td>Dec 11, 2025</td>
+                        <td>Dec 15, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M7-T5</td>
+                        <td class="task-name">InfinityFree Deployment</td>
+                        <td>2 days</td>
+                        <td>Dec 16, 2025</td>
+                        <td>Dec 17, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M7-T6</td>
+                        <td class="task-name">Documentation & Training</td>
+                        <td>3 days</td>
+                        <td>Dec 18, 2025</td>
+                        <td>Dec 20, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td>M7-T7</td>
+                        <td class="task-name">Final Review & Handover</td>
+                        <td>2 days</td>
+                        <td>Dec 21, 2025</td>
+                        <td>Dec 22, 2025</td>
+                        <td>100%</td>
+                        <td><div class="task-cell"><div class="bar bar-complete" style="width: 100%;"></div></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p><strong>ICOTAS Development Gantt Chart</strong></p>
+            <p>Development Period: September 2025 - December 2025 (Total: 3.5 Months)</p>
+            <p>All milestones completed as of December 22, 2025</p>
+        </div>
+    </div>
+</body>
+</html>

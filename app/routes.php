@@ -9,6 +9,7 @@
 use App\Controllers\AcademicController;
 use App\Controllers\AccountController;
 use App\Controllers\AdministratorController;
+use App\Controllers\AssistantController;
 use App\Controllers\AiController;
 use App\Controllers\AnalyticsController;
 use App\Controllers\AssignmentController;
@@ -104,6 +105,10 @@ $router->get('/student/history', [StudentController::class, 'history'], ['auth',
  * Dean / Academic Head
  * ------------------------------------------------------------------------ */
 $router->get('/dean/dashboard', [DashboardController::class, 'dean'], ['auth', 'admin']);
+
+/* ICOTAS Assistant — conversational helper for Deans / Academic Heads */
+$router->get('/dean/assistant', [AssistantController::class, 'index'], ['auth', 'admin']);
+$router->post('/dean/assistant/api', [AssistantController::class, 'send'], ['auth', 'admin']);
 
 $router->get('/dean/users', [UserController::class, 'index'], ['auth', 'admin']);
 $router->get('/dean/users/create', [UserController::class, 'create'], ['auth', 'admin']);

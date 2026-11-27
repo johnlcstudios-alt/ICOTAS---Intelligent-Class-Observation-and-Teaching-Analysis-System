@@ -16,13 +16,29 @@ $demo = Setting::demoMode();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#144a9c">
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+    <meta name="theme-color" content="#4f46e5">
     <title><?= e($pageTitle ?? 'ICOTAS') ?> · <?= e(setting('system_name', 'ICOTAS')) ?></title>
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= asset('vendor/bootstrap-icons.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
+    <script>
+        /* Apply saved theme before paint to avoid flashes. */
+        (function () {
+            try {
+                var t = localStorage.getItem('icotas-theme');
+                if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
-<body class="app-body">
+<body class="app-body"
+      data-assistant-enabled="<?= $isAdmin ? '1' : '0' ?>"
+      data-assistant-api="<?= e(url('dean/assistant/api')) ?>"
+      data-assistant-url="<?= e(url('dean/assistant')) ?>"
+      data-assistant-name="<?= e($user['first_name'] ?? 'Dean') ?>">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="app-shell">
     <aside class="app-sidebar" id="appSidebar" aria-label="Main navigation">
@@ -36,6 +52,10 @@ $demo = Setting::demoMode();
 
         <nav class="sidebar-nav">
             <?php if ($isAdmin): ?>
+                <a class="nav-link <?= active_nav('dean/assistant') ?>" href="<?= url('dean/assistant') ?>" style="background:linear-gradient(90deg,rgba(124,58,237,.35),rgba(124,58,237,.08));color:#fff;font-weight:650;">
+                    <i class="bi bi-stars" style="color:#c4b5fd;"></i> ICOTAS Assistant
+                </a>
+
                 <span class="nav-label">Overview</span>
                 <a class="nav-link <?= active_nav('dean/dashboard') ?>" href="<?= url('dean/dashboard') ?>"><i class="bi bi-speedometer2"></i> Dashboard</a>
                 <a class="nav-link <?= active_nav('dean/analytics') ?>" href="<?= url('dean/analytics') ?>"><i class="bi bi-graph-up-arrow"></i> Teaching Analytics</a>
@@ -104,7 +124,9 @@ $demo = Setting::demoMode();
             </div>
             <form method="post" action="<?= url('logout') ?>" class="mt-2">
                 <?= csrf_field() ?>
-                <button type="submit" class="btn btn-sm btn-outline-light w-100"><i class="bi bi-box-arrow-right"></i> Sign out</button>
+                <button type="submit" class="btn btn-sm w-100" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e0e7ff;">
+                    <i class="bi bi-box-arrow-right"></i> Sign out
+                </button>
             </form>
         </div>
     </aside>
@@ -118,8 +140,14 @@ $demo = Setting::demoMode();
             </div>
             <div class="topbar-actions">
                 <?php if ($demo): ?><span class="badge badge-demo">Demo data</span><?php endif; ?>
-                <a class="btn btn-icon" href="<?= url('notifications') ?>" aria-label="Notifications"><i class="bi bi-bell"></i></a>
-                <a class="btn btn-ghost d-none d-md-inline-flex" href="<?= url($base . '/dashboard') ?>"><i class="bi bi-house"></i> Home</a>
+                <button class="btn-icon" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="bi bi-moon-stars" data-theme-icon></i>
+                </button>
+                <a class="btn btn-primary d-none d-sm-inline-flex align-items-center gap-1" href="<?= url('dean/assistant') ?>" style="padding:.42rem .8rem;">
+                    <i class="bi bi-stars"></i> Assistant
+                </a>
+                <a class="btn-icon" href="<?= url('notifications') ?>" aria-label="Notifications"><i class="bi bi-bell"></i></a>
+                <a class="btn-icon d-none d-md-inline-flex" href="<?= url($base . '/dashboard') ?>" aria-label="Home"><i class="bi bi-house"></i></a>
             </div>
         </header>
 
@@ -137,6 +165,9 @@ $demo = Setting::demoMode();
 <script src="<?= asset('vendor/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= asset('vendor/chart.umd.min.js') ?>"></script>
 <script src="<?= asset('js/app.js') ?>"></script>
+<?php if ($isAdmin): ?>
+<script src="<?= asset('js/assistant.js') ?>"></script>
+<?php endif; ?>
 <?php if (!empty($pageScripts)): foreach ((array) $pageScripts as $script): ?>
 <script src="<?= asset('js/' . $script) ?>"></script>
 <?php endforeach; endif; ?>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICOTAS - Database Structure</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        h1 { color: #144a9c; text-align: center; border-bottom: 2px solid #144a9c; padding-bottom: 10px; }
+        h2 { color: #2c3e50; margin-top: 30px; border-left: 4px solid #144a9c; padding-left: 10px; }
+        h3 { color: #34495e; margin-top: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        table th { background: #144a9c; color: white; padding: 12px 8px; text-align: left; }
+        table td { padding: 10px 8px; border-bottom: 1px solid #e0e0e0; border-right: 1px solid #f0f0f0; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+        table tr:hover { background: #f0f7ff; }
+        .table-name { background: #34495e; color: white; padding: 8px; font-weight: bold; font-size: 14px; }
+        .pk { color: #e74c3c; font-weight: bold; }
+        .fk { color: #27ae60; font-weight: bold; }
+        .badge { display: inline-block; padding: 2px 6px; border-radius: 3px; color: white; font-size: 11px; font-weight: bold; }
+        .badge-pk { background: #e74c3c; }
+        .badge-fk { background: #27ae60; }
+        .badge-notnull { background: #3498db; }
+        .badge-null { background: #95a5a6; }
+        .code-block { background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 15px; font-family: monospace; font-size: 12px; overflow-x: auto; margin: 15px 0; }
+        .footer { margin-top: 30px; font-size: 14px; color: #666; text-align: center; border-top: 1px solid #ddd; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ICOTAS - Database Structure</h1>
+        <p style="text-align: center;"><strong>Intelligent Class Observation & Teaching Analytics System</strong><br>
+        ACLC College Tacloban City<br>
+        Version: 2.0 | Date: November 2025</p>
+
+        <h2>1. Database Overview</h2>
+        <p>ICOTAS uses MySQL/MariaDB as its relational database management system. The database schema is defined in <code>database/schema.sql</code> and contains 44 tables organized around the core entities: users, academic structure, surveys, evaluations, analytics, and system management.</p>
+        <p>The database is designed with the following principles:</p>
+        <ul>
+            <li><strong>Normalization:</strong> Tables are normalized to at least 3NF to eliminate data redundancy.</li>
+            <li><strong>Referential Integrity:</strong> Foreign key constraints enforce relationships between tables.</li>
+            <li><strong>Anonymity:</strong> Student responses are separated from student identity through separate participation and response tables.</li>
+            <li><strong>Demo/Live Scoping:</strong> All data tables include an <code>is_demo</code> column to separate demonstration data from live records.</li>
+            <li><strong>Audit Trail:</strong> Critical tables include <code>created_at</code> and <code>updated_at</code> timestamps for change tracking.</li>
+        </ul>
+
+        <h2>2. Database Schema Overview</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Table Name</th>
+                    <th>Description</th>
+                    <th>Key Columns</th>
+                    <th>Row Count (Demo)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>roles</td>
+                    <td>System roles (dean, academic_head, instructor, student)</td>
+                    <td>id, slug, name, description</td>
+                    <td>4</td>
+                </tr>
+                <tr>
+                    <td>users</td>
+                    <td>All system users (Dean, Academic Head, Instructor, Student)</td>
+                    <td>id, role_id, username, email, password_hash, department_id, status, is_demo</td>
+                    <td>106+</td>
+                </tr>
+                <tr>
+                    <td>departments</td>
+                    <td>Academic departments (e.g., College of Computer Studies)</td>
+                    <td>id, code, name, status, is_demo</td>
+                    <td>4</td>
+                </tr>
+                <tr>
+                    <td>programs</td>
+                    <td>Academic programs (e.g., BS Computer Science)</td>
+                    <td>id, department_id, code, name, status, is_demo</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td>courses</td>
+                    <td>Courses offered (e.g., Introduction to Programming)</td>
+                    <td>id, department_id, program_id, code, title, status, is_demo</td>
+                    <td>12</td>
+                </tr>
+                <tr>
+                    <td>sections</td>
+                    <td>Class sections (e.g., BSIT-1A)</td>
+                    <td>id, program_id, code, name, year_level, status, is_demo</td>
+                    <td>9</td>
+                </tr>
+                <tr>
+                    <td>academic_years</td>
+                    <td>Academic years (e.g., 2026-2027)</td>
+                    <td>id, name, start_date, end_date, is_current</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td>semesters</td>
+                    <td>Semesters (e.g., 1st Semester, 2nd Semester)</td>
+                    <td>id, academic_year_id, name, sequence, is_current</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td>surveys</td>
+                    <td>Evaluation questionnaires (templates)</td>
+                    <td>id, title, description, category, status, is_template, is_demo</td>
+                    <td>8</td>
+                </tr>
+                <tr>
+                    <td>survey_versions</td>
+                    <td>Versioned survey definitions</td>
+                    <td>id, survey_id, version_number, status, rating_labels</td>
+                    <td>8</td>
+                </tr>
+                <tr>
+                    <td>survey_questions</td>
+                    <td>Questions within survey versions</td>
+                    <td>id, survey_version_id, question_text, question_type, category</td>
+                    <td>57</td>
+                </tr>
+                <tr>
+                    <td>evaluation_assignments</td>
+                    <td>Evaluation assignments linking surveys to instructors/courses</td>
+                    <td>id, survey_version_id, instructor_id, course_id, section_id</td>
+                    <td>84</td>
+                </tr>
+                <tr>
+                    <td>evaluation_sessions</td>
+                    <td>QR evaluation sessions with tokens and validity windows</td>
+                    <td>id, assignment_id, session_code, token_hash, opens_at, expires_at</td>
+                    <td>84</td>
+                </tr>
+                <tr>
+                    <td>evaluation_eligibility_tokens</td>
+                    <td>Student eligibility tokens for QR sessions</td>
+                    <td>id, evaluation_session_id, student_id, token_hash</td>
+                    <td>729+</td>
+                </tr>
+                <tr>
+                    <td>evaluation_participation</td>
+                    <td>Student participation tracking</td>
+                    <td>id, evaluation_session_id, student_id, status</td>
+                    <td>729</td>
+                </tr>
+                <tr>
+                    <td>evaluation_responses</td>
+                    <td>Anonymous evaluation responses (no student ID)</td>
+                    <td>id, evaluation_session_id, submitted_at</td>
+                    <td>729</td>
+                </tr>
+                <tr>
+                    <td>response_answers</td>
+                    <td>Individual question responses</td>
+                    <td>id, response_id, question_id, answer_value</td>
+                    <td>3,645</td>
+                </tr>
+                <tr>
+                    <td>sentiment_results</td>
+                    <td>AI sentiment analysis results</td>
+                    <td>id, response_id, sentiment_label, excerpt, confidence</td>
+                    <td>729</td>
+                </tr>
+                <tr>
+                    <td>feedback_themes</td>
+                    <td>Theme classification results</td>
+                    <td>id, response_id, theme, polarity</td>
+                    <td>3,619</td>
+                </tr>
+                <tr>
+                    <td>instructor_recommendations</td>
+                    <td>AI-generated teaching recommendations</td>
+                    <td>id, instructor_id, theme, concern, recommendation</td>
+                    <td>101</td>
+                </tr>
+                <tr>
+                    <td>class_observations</td>
+                    <td>Class observation records</td>
+                    <td>id, instructor_id, course_id, observation_date, overall_rating</td>
+                    <td>12</td>
+                </tr>
+                <tr>
+                    <td>prediction_results</td>
+                    <td>Predictive analytics results</td>
+                    <td>id, instructor_id, risk_category, average, forecast</td>
+                    <td>24</td>
+                </tr>
+                <tr>
+                    <td>system_settings</td>
+                    <td>System configuration settings</td>
+                    <td>id, setting_key, setting_value, setting_group</td>
+                    <td>22</td>
+                </tr>
+                <tr>
+                    <td>audit_logs</td>
+                    <td>System audit trail</td>
+                    <td>id, user_id, action, entity_type, entity_id, description</td>
+                    <td>150+</td>
+                </tr>
+                <tr>
+                    <td>notifications</td>
+                    <td>Internal notification system</td>
+                    <td>id, user_id, type, title, message, is_read</td>
+                    <td>50+</td>
+                </tr>
+                <tr>
+                    <td>report_history</td>
+                    <td>Generated report history</td>
+                    <td>id, user_id, report_type, generated_at</td>
+                    <td>20+</td>
+                </tr>
+                <tr>
+                    <td>registration_invites</td>
+                    <td>Dean invitation codes</td>
+                    <td>id, role_id, code_hash, max_uses, used_count, expires_at</td>
+                    <td>0+</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>3. Core Table Definitions</h2>
+
+        <h3>3.1 users Table</h3>
+        <div class="code-block">
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  role_id BIGINT UNSIGNED NOT NULL,
+  username VARCHAR(80) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  first_name VARCHAR(80) NOT NULL,
+  middle_name VARCHAR(80) NULL,
+  last_name VARCHAR(80) NOT NULL,
+  suffix VARCHAR(20) NULL,
+  employee_number VARCHAR(40) NULL,
+  student_number VARCHAR(40) NULL,
+  department_id BIGINT UNSIGNED NULL,
+  program_id BIGINT UNSIGNED NULL,
+  section_id BIGINT UNSIGNED NULL,
+  year_level TINYINT UNSIGNED NULL,
+  phone VARCHAR(30) NULL,
+  avatar VARCHAR(255) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'active',
+  is_demo TINYINT(1) NOT NULL DEFAULT 0,
+  last_login_at DATETIME NULL,
+  password_changed_at DATETIME NULL,
+  must_change_password TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_users_username (username),
+  UNIQUE KEY uq_users_email (email),
+  UNIQUE KEY uq_users_employee (employee_number),
+  UNIQUE KEY uq_users_student (student_number),
+  KEY idx_users_role (role_id),
+  KEY idx_users_department (department_id),
+  KEY idx_users_status (status),
+  KEY idx_users_demo (is_demo),
+  CONSTRAINT fk_users_role FOREIGN KEY (role_id) REFERENCES roles (id),
+  CONSTRAINT fk_users_department FOREIGN KEY (department_id) REFERENCES departments (id),
+  CONSTRAINT fk_users_program FOREIGN KEY (program_id) REFERENCES programs (id),
+  CONSTRAINT fk_users_section FOREIGN KEY (section_id) REFERENCES sections (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+</div>
+
+        <h3>3.2 evaluation_sessions Table</h3>
+        <div class="code-block">
+CREATE TABLE IF NOT EXISTS evaluation_sessions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  evaluation_assignment_id BIGINT UNSIGNED NOT NULL,
+  session_code VARCHAR(50) NOT NULL,
+  session_token CHAR(64) NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  opens_at DATETIME NOT NULL,
+  expires_at DATETIME NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'draft',
+  is_demo TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_evaluation_sessions_session_code (session_code),
+  UNIQUE KEY uq_evaluation_sessions_token (session_token),
+  UNIQUE KEY uq_evaluation_sessions_token_hash (token_hash),
+  KEY idx_evaluation_sessions_assignment (evaluation_assignment_id),
+  KEY idx_evaluation_sessions_status (status),
+  KEY idx_evaluation_sessions_demo (is_demo),
+  CONSTRAINT fk_evaluation_sessions_assignment FOREIGN KEY (evaluation_assignment_id) REFERENCES evaluation_assignments (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+</div>
+
+        <h3>3.3 evaluation_responses Table (Anonymity Design)</h3>
+        <div class="code-block">
+CREATE TABLE IF NOT EXISTS evaluation_responses (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  evaluation_session_id BIGINT UNSIGNED NOT NULL,
+  submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  response_status VARCHAR(20) NOT NULL DEFAULT 'submitted',
+  PRIMARY KEY (id),
+  KEY idx_evaluation_responses_session (evaluation_session_id),
+  KEY idx_evaluation_responses_submitted (submitted_at),
+  CONSTRAINT fk_evaluation_responses_session FOREIGN KEY (evaluation_session_id) REFERENCES evaluation_sessions (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- NOTE: evaluation_responses does NOT contain student_id to ensure anonymity
+-- Student participation is tracked separately in evaluation_participation table
+</div>
+
+        <h3>3.4 evaluation_participation Table</h3>
+        <div class="code-block">
+CREATE TABLE IF NOT EXISTS evaluation_participation (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  evaluation_session_id BIGINT UNSIGNED NOT NULL,
+  student_id BIGINT UNSIGNED NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
+  submitted_at DATETIME NULL,
+  PRIMARY KEY (id),
+  KEY idx_evaluation_participation_session (evaluation_session_id),
+  KEY idx_evaluation_participation_student (student_id),
+  UNIQUE KEY uq_evaluation_participation_session_student (evaluation_session_id, student_id),
+  CONSTRAINT fk_evaluation_participation_session FOREIGN KEY (evaluation_session_id) REFERENCES evaluation_sessions (id) ON DELETE CASCADE,
+  CONSTRAINT fk_evaluation_participation_student FOREIGN KEY (student_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- participation table links student to session (for duplicate prevention)
+-- responses table does NOT contain student_id (anonymity)
+</div>
+
+        <h2>4. Database Constraints</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Constraint Name</th>
+                    <th>Table</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>uq_users_username</td>
+                    <td>users</td>
+                    <td>UNIQUE</td>
+                    <td>Username must be unique</td>
+                </tr>
+                <tr>
+                    <td>uq_users_email</td>
+                    <td>users</td>
+                    <td>UNIQUE</td>
+                    <td>Email must be unique</td>
+                </tr>
+                <tr>
+                    <td>uq_users_employee</td>
+                    <td>users</td>
+                    <td>UNIQUE</td>
+                    <td>Employee number must be unique</td>
+                </tr>
+                <tr>
+                    <td>uq_users_student</td>
+                    <td>users</td>
+                    <td>UNIQUE</td>
+                    <td>Student number must be unique</td>
+                </tr>
+                <tr>
+                    <td>uq_evaluation_sessions_session_code</td>
+                    <td>evaluation_sessions</td>
+                    <td>UNIQUE</td>
+                    <td>Session code must be unique</td>
+                </tr>
+                <tr>
+                    <td>uq_evaluation_participation_session_student</td>
+                    <td>evaluation_participation</td>
+                    <td>UNIQUE</td>
+                    <td>One participation per student per session</td>
+                </tr>
+                <tr>
+                    <td>fk_users_role</td>
+                    <td>users</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References roles(id)</td>
+                </tr>
+                <tr>
+                    <td>fk_users_department</td>
+                    <td>users</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References departments(id)</td>
+                </tr>
+                <tr>
+                    <td>fk_evaluation_sessions_assignment</td>
+                    <td>evaluation_sessions</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References evaluation_assignments(id)</td>
+                </tr>
+                <tr>
+                    <td>fk_evaluation_responses_session</td>
+                    <td>evaluation_responses</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References evaluation_sessions(id)</td>
+                </tr>
+                <tr>
+                    <td>fk_response_answers_response</td>
+                    <td>response_answers</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References evaluation_responses(id)</td>
+                </tr>
+                <tr>
+                    <td>fk_response_answers_question</td>
+                    <td>response_answers</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References survey_questions(id)</td>
+                </tr>
+                <tr>
+                    <td>fk_surveys_creator</td>
+                    <td>surveys</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References users(id)</td>
+                </tr>
+                <tr>
+                    <td>fk_audit_user</td>
+                    <td>audit_logs</td>
+                    <td>FOREIGN KEY</td>
+                    <td>References users(id)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>5. Database Scoping (Demo vs Live)</h2>
+        <p>All data tables that contain institutional data include an <code>is_demo</code> column (TINYINT(1)) to separate demonstration data from live records:</p>
+        <ul>
+            <li><code>is_demo = 0</code>: Live/institutional records</li>
+            <li><code>is_demo = 1</code>: Synthetic demonstration data</td>
+        </ul>
+        <p>All queries include a filter on <code>is_demo</code> to ensure data scope isolation:</td>
+        <div class="code-block">
+-- Example: Get all departments in live scope
+SELECT * FROM departments WHERE is_demo = 0;
+
+-- Example: Get all departments in demo scope
+SELECT * FROM departments WHERE is_demo = 1;
+</div>
+
+        <h2>6. Database Migrations</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Migration File</th>
+                    <th>Description</th>
+                    <th>Applied</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>database/schema.sql</td>
+                    <td>Initial schema with all tables and reference data</td>
+                    <td>Yes (fresh installs)</td>
+                </tr>
+                <tr>
+                    <td>database/migrations/2026_11_10_dean_invites_and_forced_password.sql</td>
+                    <td>Adds registration_invites table, users.must_change_password column, allow_dean_signup setting</td>
+                    <td>Yes (existing installs)</td>
+                </tr>
+                <tr>
+                    <td>database/migrations/2026_11_17_remove_registration_invites.sql</td>
+                    <td>Drops registration_invites table, removes allow_dean_signup setting</td>
+                    <td>Yes (existing installs)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p><strong>ICOTAS Database Structure Documentation</strong></p>
+            <p>Version 2.0 | ACLC College Tacloban City | November 2025</p>
+        </div>
+    </div>
+</body>
+</html>
